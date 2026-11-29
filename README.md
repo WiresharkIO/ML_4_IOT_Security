@@ -50,6 +50,14 @@ This study is meant for designing a system which can act as a gateway to detect 
 
 It should be noted that the offloading work of network behaviour by collecting network parameters is done by using IOT-23 dataset, but it can be monitored using combination of tools like tcpdump/wireshark and zeek.
 
+
+---------------------------------
+### $\color{blue}{\text{Terminologies}}$
+---------------------------------
+1) .pcap - A PCAP (Packet Capture) file is a binary file format that stores raw network packets captured from a network interface for troubleshooting, traffic analysis, and security investigations.
+2) IoT-23 - IoT-23 is a labeled cybersecurity dataset of network traffic from Internet of Things (IoT) devices. It is prevalently utilized for training and benchmarking machine learning models and intrusion detection systems (IDS).
+3) 
+
 ---------------------------------
 ### References
 ---------------------------------

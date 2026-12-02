@@ -1,0 +1,6 @@
+behavior,captures,families,flows
+Attack,2,2,8714
+C&C,6,4,40054
+DDoS/DoS,4,3,5883472
+Okiru,1,1,13626747
+PortScan,6,5,27165403

@@ -6,7 +6,15 @@ import pandas as pd
 # resolving parent to get the root of the dataset directory..
 # change if required..
 root = Path(__file__).resolve().parent.parent / "IoT-23-Dataset-v2"
-out_dir = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+OUTPUT_DIR = (
+    PROJECT_ROOT
+    / "outputs"
+    / "dataset_analysis"
+)
+
+INVENTORY_DIR = OUTPUT_DIR / "inventory"
 
 def get_header(path):
     with open(path, "r", encoding="utf-8", errors="replace") as fh:
@@ -71,6 +79,6 @@ table[("total", "")] = table.sum(axis=1)
 pd.set_option("display.width", 250)
 pd.set_option("display.max_columns", None)
 print(table)
-table.to_csv(out_dir / "inventory_label_counts.csv")
+table.to_csv(INVENTORY_DIR / "inventory_label_counts.csv")
 
-inv.to_csv(out_dir / "inventory_long.csv", index=False)
+inv.to_csv(INVENTORY_DIR / "inventory_long.csv", index=False)

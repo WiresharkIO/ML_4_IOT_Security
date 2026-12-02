@@ -4,7 +4,18 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-here = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+OUTPUT_DIR = (
+    PROJECT_ROOT
+    / "outputs"
+    / "dataset_analysis"
+)
+
+INVENTORY_DIR = OUTPUT_DIR / "inventory"
+COVERAGE_DIR = OUTPUT_DIR / "coverage"
+FIGURE_DIR = OUTPUT_DIR / "figures"
+
 MIN_FLOWS = 1000
 
 family = {
@@ -45,7 +56,7 @@ def fmt(n):
     if n >= 1e3: return f"{n/1e3:.1f}k"
     return str(int(n))
 
-inv = pd.read_csv(here / "inventory_long.csv")
+inv = pd.read_csv(INVENTORY_DIR / "inventory_long.csv")
 inv = inv[inv["capture"] != "CTU-Honeypot-Capture-7-1"]   # looks like Malware-7-1 traffic, unlabeled
 inv["behavior"] = [behavior(l, d) for l, d in zip(inv["label"], inv["detailed_label"])]
 
@@ -58,7 +69,7 @@ summary = cov.groupby("behavior").agg(captures=("capture", "nunique"),
                                       families=("family", "nunique"),
                                       flows=("flows", "sum"))
 print(summary)
-summary.to_csv(here / "coverage_by_behavior.csv")
+summary.to_csv(COVERAGE_DIR / "coverage_by_behavior.csv")
 
 # heatmap
 mat = inv.pivot_table(index="capture", columns="behavior", values="flows",
@@ -81,5 +92,5 @@ for i in range(mat.shape[0]):
 fig.colorbar(im, label="flows (log scale)")
 ax.set_title(f"Flows per capture and behavior (* = fewer than {MIN_FLOWS} flows)")
 fig.tight_layout()
-fig.savefig(here / "heatmap_capture_behavior.png", dpi=200)
+fig.savefig(FIGURE_DIR / "heatmap_capture_behavior.png", dpi=200)
 plt.show()

@@ -59,6 +59,19 @@ It should be noted that the offloading work of network behaviour by collecting n
 3) 
 
 ---------------------------------
+### Dataset Capture Inventory
+---------------------------------
+The following table summarises the IoT-23 captures considered in
+the dataset analysis, including their capture type, device and
+associated malware family.
+
+**Legend:**
+- Blue: Used in the current analysis.
+- Red: Not used in the current analysis.
+
+![IoT-23 Capture Inventory](outputs/dataset_analysis/figures/capture_inventory.png)
+
+---------------------------------
 ### References
 ---------------------------------
 

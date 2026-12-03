@@ -1,0 +1,11 @@
+.idea/
+.venv/
+.iotgatewayvenv/
+__pycache__/
+*.pyc
+
+# dataset..
+IoT-23-Dataset-v2/
+
+# local analysis..
+analysis_iot23v2/
